@@ -29,7 +29,7 @@ export function Header({ className = "" }: IHeaderProps) {
         </Link>
 
         {/* Desktop Navigation */}
-        <nav className="hidden md:flex gap-6 pointer-events-auto items-center">
+        <nav className="hidden lg:flex gap-6 pointer-events-auto items-center">
           <Link href="/explorer" className="text-sm text-cyan-200/70 hover:text-cyan-400 transition-colors uppercase tracking-widest text-[10px]">{t('nav.explorer')}</Link>
           <Link href="/downloads" className="text-sm text-cyan-200/70 hover:text-cyan-400 transition-colors uppercase tracking-widest text-[10px]">{t('nav.downloads')}</Link>
           <Link href="/marketplace" className="text-sm text-cyan-200/70 hover:text-cyan-400 transition-colors uppercase tracking-widest text-[10px]">{t('nav.marketplace')}</Link>
@@ -39,9 +39,10 @@ export function Header({ className = "" }: IHeaderProps) {
 
         {/* Mobile Hamburger Button */}
         <button
-          className="md:hidden relative z-[1001] p-2 text-cyan-400 hover:text-cyan-300 transition-colors pointer-events-auto"
+          className="lg:hidden relative z-[1001] p-2 text-cyan-400 hover:text-cyan-300 transition-colors pointer-events-auto"
           onClick={() => setIsMenuOpen(!isMenuOpen)}
-          aria-label="Toggle menu"
+          aria-label={t('nav.menu')}
+          aria-expanded={isMenuOpen}
         >
           {isMenuOpen ? (
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
@@ -52,8 +53,8 @@ export function Header({ className = "" }: IHeaderProps) {
       </header>
 
       {/* Mobile Menu Overlay */}
-      <div className={`fixed inset-0 bg-black/95 backdrop-blur-md z-[1000] flex flex-col items-center justify-center transition-opacity duration-300 md:hidden ${isMenuOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'}`}>
-        <nav className="flex flex-col items-center gap-8 text-xl font-bold tracking-widest">
+      <div inert={!isMenuOpen} className={`fixed inset-0 overflow-y-auto bg-black/95 backdrop-blur-md z-[1000] flex flex-col items-center justify-start pt-24 pb-6 transition-opacity duration-300 lg:hidden ${isMenuOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'}`}>
+        <nav className="my-auto flex flex-col items-center gap-7 text-xl font-bold tracking-widest">
           <Link href="/explorer" onClick={() => setIsMenuOpen(false)} className="text-cyan-200 hover:text-cyan-400 transition-colors uppercase">{t('nav.explorer')}</Link>
           <Link href="/downloads" onClick={() => setIsMenuOpen(false)} className="text-cyan-200 hover:text-cyan-400 transition-colors uppercase">{t('nav.downloads')}</Link>
           <Link href="/marketplace" onClick={() => setIsMenuOpen(false)} className="text-cyan-200 hover:text-cyan-400 transition-colors uppercase">{t('nav.marketplace')}</Link>

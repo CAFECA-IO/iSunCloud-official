@@ -4,11 +4,12 @@
     "downloads": "Downloads",
     "marketplace": "Marketplace",
     "about": "About",
-    "backToHome": "Back to Home"
+    "backToHome": "Back to Home",
+    "menu": "Toggle navigation menu"
   },
   "home": {
     "heroTitle": "Global Shared Computing Network",
-    "heroSubtitle": "Monetize your idle resources. Connect to the world's first decentralized supercomputer.",
+    "heroSubtitle": "Share spare CPU and GPU capacity with a global network of computers.",
     "viewExplorer": "View Explorer",
     "activeNodes": "Active Nodes",
     "totalStorage": "Total Storage",
@@ -46,7 +47,8 @@
         "loading": "Error loading report:",
         "connectionLoad": "Connection Error: Failed to load report.",
         "notFound": "Report not found",
-        "unknown": "Unknown error"
+        "unknown": "Unknown error",
+        "scope": "Ask about hardware, deployment or AI workloads."
       }
     }
   },
@@ -74,14 +76,22 @@
   },
   "downloads": {
     "title": "Download iSunCloud",
-    "subtitle": "Get the latest version of iSunCloud for your operating system. Experience the future of decentralized computing.",
+    "subtitle": "Choose the iSunCloud app for your operating system.",
     "recommended": {
       "title": "Recommended for you",
       "downloadFor": "Download for",
       "version": "Version"
     },
     "selectVersion": "Select your version below...",
-    "allVersions": "All Versions",
+    "allVersions": "All app downloads",
     "downloadBtn": "Download"
+  },
+  "whitepaper": {
+    "title": "Technical white paper",
+    "summary": "Explore how Runners share resources, how VPS, Storage and Deploy work together, and how AIHub trains and serves models.",
+    "allLanguages": "All languages",
+    "others": "Other languages",
+    "download": "Download PDF",
+    "pages": "24 pages"
   }
 }

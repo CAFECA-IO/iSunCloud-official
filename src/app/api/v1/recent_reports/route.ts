@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import fs from 'fs';
 import path from 'path';
+import { canPublishReport } from '@/lib/public_report';
 
 export async function GET() {
   try {
@@ -29,6 +30,7 @@ export async function GET() {
     const results = reports.map((report) => {
       try {
         const content = fs.readFileSync(report.filePath, 'utf-8');
+        if (!canPublishReport(content)) return null;
         // Extract title from the first line that starts with #
         const match = content.match(/^#+\s+(.*)$/m);
         const title = match ? match[1].trim() : 'Untitled Report';
@@ -45,7 +47,7 @@ export async function GET() {
       }
     });
 
-    return NextResponse.json(results);
+    return NextResponse.json(results.filter(Boolean));
   } catch (error) {
     console.error('Error fetching recent reports:', error);
     return NextResponse.json({ error: 'Failed to fetch reports' }, { status: 500 });

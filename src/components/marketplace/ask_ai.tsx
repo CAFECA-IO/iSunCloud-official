@@ -65,6 +65,9 @@ export const AiReportSection = () => {
             return [{ id: data.id, title: question }, ...prev];
           });
         }
+      } else if (res.status === 422) {
+        setReportTitle(t('marketplace.aiChat.title'));
+        setReport(t('marketplace.aiChat.errors.scope'));
       } else {
         setReport(`**${t('marketplace.aiChat.errors.generating')}** ${data.error || t('marketplace.aiChat.errors.unknown')}`);
       }

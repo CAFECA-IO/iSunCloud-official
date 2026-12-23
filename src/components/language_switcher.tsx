@@ -1,6 +1,7 @@
 "use client";
 
-import { useLanguage, Locale } from "@/contexts/language_context";
+import { LANGUAGES } from '@/constants/languages';
+import { useLanguage } from "@/contexts/language_context";
 import { useState, useRef, useEffect } from "react";
 
 export function LanguageSwitcher() {
@@ -8,15 +9,7 @@ export function LanguageSwitcher() {
   const [isOpen, setIsOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
-  const languages = [
-    { code: 'en', label: 'English' },
-    { code: 'zh-TW', label: '繁體中文' },
-    { code: 'zh-CN', label: '简体中文' },
-    { code: 'ja', label: '日本語' },
-    { code: 'ko', label: '한국어' },
-  ] as const;
-
-  const currentLabel = languages.find(l => l.code === locale)?.label || 'English';
+  const currentLabel = LANGUAGES.find(l => l.code === locale)?.label || 'English';
 
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
@@ -33,6 +26,7 @@ export function LanguageSwitcher() {
   return (
     <div className="relative" ref={containerRef}>
       <button
+        aria-expanded={isOpen}
         onClick={() => setIsOpen(!isOpen)}
         className="flex items-center gap-2 px-3 py-1.5 rounded-sm bg-white/5 border border-white/10 hover:bg-white/10 transition-colors text-xs font-mono tracking-wider text-cyan-200/80 uppercase"
       >
@@ -48,15 +42,16 @@ export function LanguageSwitcher() {
       </button>
 
       {isOpen && (
-        <div className="absolute top-full right-0 mt-2 w-32 bg-black/90 border border-white/20 backdrop-blur-md rounded-sm py-1 shadow-xl z-50">
-          {languages.map((lang) => (
+        <div className="absolute bottom-full left-1/2 mb-2 max-h-[46dvh] w-36 -translate-x-1/2 overflow-y-auto lg:top-full lg:right-0 lg:bottom-auto lg:left-auto lg:mt-2 lg:mb-0 lg:translate-x-0 bg-black border border-white/20 backdrop-blur-md rounded-sm py-1 shadow-xl z-50">
+          {LANGUAGES.map((lang) => (
             <button
               key={lang.code}
+              lang={lang.code}
               onClick={() => {
-                setLocale(lang.code as Locale);
+                setLocale(lang.code);
                 setIsOpen(false);
               }}
-              className={`w-full text-left px-4 py-2 text-xs transition-colors ${locale === lang.code
+              className={`min-h-11 w-full text-left px-4 py-2 text-sm lg:min-h-9 lg:text-xs transition-colors ${locale === lang.code
                 ? 'bg-cyan-900/30 text-cyan-300'
                 : 'text-gray-400 hover:text-white hover:bg-white/10'
                 }`}

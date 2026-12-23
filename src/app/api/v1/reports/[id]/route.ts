@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import fs from 'fs';
 import path from 'path';
+import { canPublishReport } from '@/lib/public_report';
 
 export async function GET(
   request: NextRequest,
@@ -21,6 +22,10 @@ export async function GET(
     }
 
     const content = fs.readFileSync(filePath, 'utf-8');
+
+    if (!canPublishReport(content)) {
+      return NextResponse.json({ error: 'Report not found' }, { status: 404 });
+    }
 
     return NextResponse.json({ content });
 

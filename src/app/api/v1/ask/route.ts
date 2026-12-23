@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { GoogleGenerativeAI } from '@google/generative-ai';
 import fs from 'fs';
 import path from 'path';
+import { canPublishReport } from '@/lib/public_report';
 
 import { DEFAULT_GOOGLE_MODEL_NAME } from '@/constants/default/ai';
 import { getRandomErrorMessage } from '@/constants/chat_errors';
@@ -12,8 +13,12 @@ export async function POST(req: NextRequest) {
     const { message, language } = await req.json();
     errorLanguage = language;
 
-    if (!message) {
+    if (typeof message !== 'string' || !message.trim()) {
       return NextResponse.json({ error: 'Message is required' }, { status: 400 });
+    }
+
+    if (!canPublishReport(message)) {
+      return NextResponse.json({ error: 'TECHNICAL_TOPICS_ONLY' }, { status: 422 });
     }
 
     const apiKey = process.env.GOOGLE_API_KEY;
@@ -37,21 +42,21 @@ Product details:
 - Memory: 128GB High-speed Unified Memory
 - Storage: 1TB PCIe 5.0 NVMe SSD
 - Network: 10GbE LAN & Wi-Fi 7
-- Features: Decentralized supercomputer connection, AI-optimized, maximizes earning potential.
+- Features: Shared computing, model fine-tuning and inference.
 
 User Query: ${message}
 
 Instructions:
-1. Analyze the user's query as a request for a detailed technical or market report.
+1. Analyze the user's query as a request for a technical report about shared computing, deployment, or AI workloads.
 2. Generate a comprehensive report in Markdown format.
 3. Use headers (##, ###), bullet points, bold text, and code blocks where appropriate.
-4. If the query is just a keyword (e.g., "ROI"), infer the intent and generate a full report on that topic (e.g., "Return on Investment Analysis for Ascent GX10").
+4. If the query is just a keyword (e.g., "GPU memory"), infer the intent and generate a full report on that topic (e.g., "GPU memory requirements for running models on Ascent GX10").
 5. Structure the report with:
    - **Executive Summary**
    - **Detailed Analysis**
    - **Technical Specifications (if relevant)**
    - **Conclusion/Recommendation**
-6. Refuse to answer questions unrelated to the product or iSunCloud.
+6. Limit responses to technical questions about iSunCloud or the product. For other topics, offer to explain its specifications instead.
 7. **LANGUAGE REQUIREMENT**: Output the report strictly in the language code: "${language || 'en'}". 
    - If 'zh-TW', use Traditional Chinese (繁體中文).
    - If 'zh-CN', use Simplified Chinese (简体中文).
@@ -73,6 +78,10 @@ Instructions:
     // Prepend the question as the title
     if (message) {
       finalContent = `# ${message}\n\n${finalContent}`;
+    }
+
+    if (!canPublishReport(finalContent)) {
+      return NextResponse.json({ error: 'TECHNICAL_TOPICS_ONLY' }, { status: 422 });
     }
 
     // Generate ID and Save Report

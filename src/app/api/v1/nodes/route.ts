@@ -208,7 +208,7 @@ export async function POST(req: NextRequest) {
         nodeInfo: {
           enode: enode,
           networkId: body.nodeInfo?.networkId || 8017,
-          client: body.nodeInfo?.client || 'iSunCoin/v1.12.3'
+          client: body.nodeInfo?.client || 'iSunCloud/v1.12.3'
         }
       };
 

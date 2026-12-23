@@ -6,8 +6,9 @@ import zh_tw from '@/locales/zh_tw.json';
 import zh_cn from '@/locales/zh_cn.json';
 import ja from '@/locales/ja.json';
 import ko from '@/locales/ko.json';
+import { browserLocale, type Locale } from '@/constants/languages';
 
-export type Locale = 'en' | 'zh-TW' | 'zh-CN' | 'ja' | 'ko';
+export type { Locale } from '@/constants/languages';
 type Translations = typeof en;
 
 const translations: Record<Locale, Translations> = {
@@ -30,20 +31,13 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
   const [locale, setLocale] = useState<Locale>('en');
 
   useEffect(() => {
-    // Basic browser language detection
-    if (typeof window !== 'undefined' && navigator.language) {
-      const browserLang = navigator.language;
-      if (browserLang.toLowerCase().includes('zh-tw') || browserLang.toLowerCase() === 'zh-hk') {
-        setTimeout(() => setLocale('zh-TW'), 0);
-      } else if (browserLang.toLowerCase().includes('zh')) {
-        setTimeout(() => setLocale('zh-CN'), 0);
-      } else if (browserLang.toLowerCase().includes('ja')) {
-        setTimeout(() => setLocale('ja'), 0);
-      } else if (browserLang.toLowerCase().includes('ko')) {
-        setTimeout(() => setLocale('ko'), 0);
-      }
-    }
+    const timer = window.setTimeout(() => setLocale(browserLocale(navigator.language)), 0);
+    return () => window.clearTimeout(timer);
   }, []);
+
+  useEffect(() => {
+    document.documentElement.lang = locale;
+  }, [locale]);
 
   const t = (key: string) => {
     const keys = key.split('.');

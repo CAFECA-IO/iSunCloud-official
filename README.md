@@ -5,9 +5,17 @@ iSunCloud is a decentralized cloud infrastructure visualization platform. It pro
 ## Features
 
 -   **3D Globe Visualization**: Interactive WebGL-based Earth visualization showing node distribution across countries.
--   **Real-time Stats**: Dynamic statistics aggregation from live node data.
+-   **Real-time Stats**: The explorer aggregates node reports and simulated records. Check current availability separately before assigning work.
 -   **Resource Monitoring**: Track global and country-specific Compute (FLOPS), Storage (TB), and RAM (GB) metrics.
 -   **Responsive Design**: Fully responsive interface with mobile-friendly sidebar and controls.
+
+## Technical white paper
+
+The downloads page (`/downloads#whitepaper`) offers the current interface language first. All editions are also available directly.
+
+[English](public/whitepapers/iSunCloud-Technical-Whitepaper-en.pdf) · [繁體中文](public/whitepapers/iSunCloud-Technical-Whitepaper-zh-TW.pdf) · [简体中文](public/whitepapers/iSunCloud-Technical-Whitepaper-zh-CN.pdf) · [日本語](public/whitepapers/iSunCloud-Technical-Whitepaper-ja.pdf) · [한국어](public/whitepapers/iSunCloud-Technical-Whitepaper-ko.pdf)
+
+To verify the five download links, response types, PDF contents and cover files against a running local build, run `node scripts/check_whitepapers.mjs http://127.0.0.1:3000`. The matching sources live under `tools/whitepaper` in the iSunCloud documentation repository.
 
 ## Deployment
 
@@ -89,7 +97,7 @@ Registers a new node or updates an existing one. Nodes are identified by `enode`
   "nodeInfo": {
     "enode": "enode://pubkey@ip:port",
     "networkId": 8017,
-    "client": "iSunCoin/v1.12.3"
+    "client": "iSunCloud/v1.12.3"
   },
   "resources": {
     "flops": 1.5, // TeraFLOPS

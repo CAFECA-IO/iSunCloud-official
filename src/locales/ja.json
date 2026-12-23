@@ -4,11 +4,12 @@
     "downloads": "ダウンロード",
     "marketplace": "マーケットプレイス",
     "about": "私たちについて",
-    "backToHome": "ホームに戻る"
+    "backToHome": "ホームに戻る",
+    "menu": "ナビゲーションメニューを開閉"
   },
   "home": {
     "heroTitle": "グローバル共有計算ネットワーク",
-    "heroSubtitle": "アイドルリソースを収益化。世界初の分散型スーパーコンピューターに接続しましょう。",
+    "heroSubtitle": "使っていない CPU や GPU の処理能力を、世界中のコンピューターと共有できます。",
     "viewExplorer": "エクスプローラーを見る",
     "activeNodes": "アクティブノード",
     "totalStorage": "総ストレージ",
@@ -46,7 +47,8 @@
         "loading": "レポート読み込みエラー:",
         "connectionLoad": "接続エラー: レポートを読み込めません。",
         "notFound": "レポートが見つかりません",
-        "unknown": "不明なエラー"
+        "unknown": "不明なエラー",
+        "scope": "ハードウェアの仕様、デプロイ、AI の処理についてご質問ください。"
       }
     }
   },
@@ -74,14 +76,22 @@
   },
   "downloads": {
     "title": "iSunCloudをダウンロード",
-    "subtitle": "お使いのオペレーティングシステム用の最新バージョンのiSunCloudを入手してください。分散型コンピューティングの未来を体験しましょう。",
+    "subtitle": "お使いの OS に合った iSunCloud アプリをお選びください。",
     "recommended": {
       "title": "あなたにおすすめ",
       "downloadFor": "ダウンロード：",
       "version": "バージョン"
     },
     "selectVersion": "以下からバージョンを選択...",
-    "allVersions": "すべてのバージョン",
+    "allVersions": "アプリの全バージョン",
     "downloadBtn": "ダウンロード"
+  },
+  "whitepaper": {
+    "title": "技術白書",
+    "summary": "Runner によるリソース共有、VPS・Storage・Deploy の連携、AIHub でのモデルの学習や調整、デプロイの仕組みを解説します。",
+    "allLanguages": "全言語版",
+    "others": "その他の言語",
+    "download": "PDF をダウンロード",
+    "pages": "全24ページ"
   }
 }

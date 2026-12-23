@@ -4,11 +4,12 @@
     "downloads": "下載",
     "marketplace": "市集",
     "about": "關於我們",
-    "backToHome": "返回首頁"
+    "backToHome": "返回首頁",
+    "menu": "開啟或關閉導覽選單"
   },
   "home": {
     "heroTitle": "全球共享算力網絡",
-    "heroSubtitle": "分享閒置資源，建立世界上第一個去中心化公共算力平臺",
+    "heroSubtitle": "分享閒置的 CPU 與 GPU，讓世界各地的電腦一起運算。",
     "viewExplorer": "查看瀏覽器",
     "activeNodes": "活躍節點",
     "totalStorage": "總存儲量",
@@ -46,7 +47,8 @@
         "loading": "載入報告時發生錯誤：",
         "connectionLoad": "連線錯誤：無法載入報告。",
         "notFound": "找不到報告",
-        "unknown": "未知錯誤"
+        "unknown": "未知錯誤",
+        "scope": "請詢問硬體規格、服務部署或 AI 工作負載。"
       }
     }
   },
@@ -74,14 +76,22 @@
   },
   "downloads": {
     "title": "下載 iSunCloud",
-    "subtitle": "獲取適用於您操作系統的最新版本 iSunCloud，參與去中心化計算的未來。",
+    "subtitle": "選擇適用於您作業系統的 iSunCloud 應用程式。",
     "recommended": {
       "title": "為您推薦",
       "downloadFor": "下載適用於",
       "version": "版本"
     },
     "selectVersion": "在下方選擇您的版本...",
-    "allVersions": "所有版本",
+    "allVersions": "所有應用程式版本",
     "downloadBtn": "下載"
+  },
+  "whitepaper": {
+    "title": "技術白皮書",
+    "summary": "了解 Runner 如何共享資源、VPS、Storage 與 Deploy 如何協作，以及 AIHub 如何訓練、微調與部署模型。",
+    "allLanguages": "所有語言版本",
+    "others": "其他語言版本",
+    "download": "下載 PDF",
+    "pages": "24 頁"
   }
 }
