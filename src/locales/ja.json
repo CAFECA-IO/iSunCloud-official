@@ -1,0 +1,110 @@
+{
+  "nav": {
+    "explorer": "エクスプローラー",
+    "downloads": "ダウンロード",
+    "marketplace": "マーケットプレイス",
+    "about": "私たちについて",
+    "backToHome": "ホームに戻る",
+    "menu": "ナビゲーションメニューを開閉"
+  },
+  "home": {
+    "heroTitle": "グローバル共有計算ネットワーク",
+    "heroSubtitle": "使っていない CPU や GPU の処理能力を、世界中のコンピューターと共有できます。",
+    "viewExplorer": "エクスプローラーを見る",
+    "activeNodes": "アクティブノード",
+    "totalStorage": "総ストレージ",
+    "computePower": "計算能力",
+    "networkStatus": "ネットワーク状態",
+    "online": "オンライン"
+  },
+  "explorer": {
+    "global": "グローバルネットワーク",
+    "controls": "ドラッグまたは矢印キーで回転、ピンチ、スクロール、＋と－で拡大縮小、Home で初期表示に戻ります。",
+    "pause": "回転を停止",
+    "rotate": "回転を再開",
+    "inactive": "ノードなし",
+    "offline": "更新失敗",
+    "telemetry": "5 秒ごとに更新",
+    "loading": "読み込み中",
+    "simulated": "シミュレーションノード",
+    "unlocated": "位置情報なし"
+  },
+  "marketplace": {
+    "title": "マーケットプレイス",
+    "productSubtitle": "フラッグシップノードデバイス",
+    "description": "Ascent GX10は、ARM v9.2アーキテクチャCPUと統合型NVIDIA Blackwell GPUを搭載し、10G LANおよびWi-Fi 7による超高速通信機能を実現します。大規模モデルのファインチューニングと推論に最適化された128GBのコヒーレントユニファイドメモリを内蔵し、PCIe 5.0 NVMe SSDにも対応。現在市場で最もコンパクトかつ高密度なAIコンピューティングノードの一つです。",
+    "specs": {
+      "compute": "計算能力",
+      "memory": "メモリ",
+      "storage": "ストレージ",
+      "network": "ネットワーク",
+      "efficiency": "効率"
+    },
+    "buyNow": "今すぐ購入",
+    "comingSoon": "近日公開",
+    "aiChat": {
+      "title": "このマシンは何ができますか？",
+      "placeholder": "スペックの確認、Apple Studioとの比較、またはAIへのタスク依頼...",
+      "send": "送信",
+      "askBtn": "質問する",
+      "inputLabel": "AIへの質問",
+      "like": "いいね",
+      "dislike": "よくないね",
+      "publish": "質問と生成されたレポートを一般公開します。チェックを入れなければ公開レポートには保存されません。",
+      "recentReports": "最近生成されたレポート",
+      "generatedLabel": "AI生成レポート",
+      "disclaimer": "AIが生成した回答です。",
+      "errors": {
+        "generating": "レポート生成エラー:",
+        "connection": "接続エラー: レポートを生成できません。ネットワークを確認してください。",
+        "loading": "レポート読み込みエラー:",
+        "connectionLoad": "接続エラー: レポートを読み込めません。",
+        "notFound": "レポートが見つかりません",
+        "unknown": "不明なエラー",
+        "scope": "ハードウェアの仕様、デプロイ、AI の処理についてご質問ください。"
+      }
+    }
+  },
+  "about": {
+    "header": "ミッションについて",
+    "heroTitlePart1": "オープンナレッジ",
+    "heroTitlePart2": "シンギュラリティ",
+    "missionStatement": "私たちは、人類の知識の総和を単一のオープンなマルチモーダルインテリジェンスに蒸留するための、世界初の分散型スーパーコンピューターを構築しています。",
+    "pillars": {
+      "sharedCompute": {
+        "title": "共有コンピューティング",
+        "desc": "世界中の数百万のデバイスからアイドル状態の計算能力を集約し、AIトレーニングと分析のための前例のないリソースを作成します。"
+      },
+      "knowledgeDistillation": {
+        "title": "知識の蒸留",
+        "desc": "パブリックインターネット全体を分析および蒸留し、テキスト、画像、コードを理解する一貫したマルチモーダルモデルにします。"
+      },
+      "openSource": {
+        "title": "完全オープンソース",
+        "desc": "私たちはインテリジェンスの民主化を信じています。生のトレーニングデータと最終モデルの両方が、以下のライセンスの下で公開されます："
+      }
+    },
+    "mitLicense": "MITライセンス",
+    "footerQuote": "人々のために、人々によって"
+  },
+  "downloads": {
+    "title": "iSunCloudをダウンロード",
+    "subtitle": "お使いの OS に合った iSunCloud アプリをお選びください。",
+    "recommended": {
+      "title": "あなたにおすすめ",
+      "downloadFor": "ダウンロード：",
+      "version": "バージョン"
+    },
+    "selectVersion": "以下からバージョンを選択...",
+    "allVersions": "アプリの全バージョン",
+    "downloadBtn": "ダウンロード"
+  },
+  "whitepaper": {
+    "title": "技術白書",
+    "summary": "Runner によるリソース共有、VPS・Storage・Deploy の連携、AIHub でのモデルの学習や調整、デプロイの仕組みを解説します。",
+    "allLanguages": "全言語版",
+    "others": "その他の言語",
+    "download": "PDF をダウンロード",
+    "pages": "全24ページ"
+  }
+}
