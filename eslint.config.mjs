@@ -112,7 +112,6 @@ const tslintConfigs = [
       'jsx-a11y/click-events-have-key-events': 'warn',
       'jsx-a11y/no-static-element-interactions': 'warn',
       'jsx-a11y/control-has-associated-label': 'warn',
-      'react/no-unknown-property': ['error', { ignore: ['args', 'attach', 'intensity', 'position', 'transparent', 'wireframe', 'dispose', 'side', 'blending', 'depthWrite', 'vertexColors', 'toneMapped', 'count'] }],
     },
   },
 

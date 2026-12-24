@@ -1,33 +1,34 @@
-"use client";
+'use client';
 
-import { ExplorerScene } from '@/components/explorer/explorer_scene';
+import { useCallback, useState } from 'react';
+import { Header } from '@/components/header';
+import { EarthScene } from '@/components/earth_scene';
 import { ExplorerSidebar } from '@/components/explorer/explorer_sidebar';
-import { useState } from 'react';
-import { ICountryData } from '@/components/explorer/country_markers';
-import { Header } from "@/components/header";
+import { useLanguage } from '@/contexts/language_context';
+import { useNodes } from '@/hooks/use_nodes';
+import type { IRegion } from '@/lib/network';
 
 export default function ExplorerPage() {
-  const [selectedCountry, setSelectedCountry] = useState<ICountryData | null>(null);
-
-  const handleCountrySelect = (country: ICountryData) => {
-    setSelectedCountry(country);
-  };
+  const { t } = useLanguage();
+  const { summary, offline } = useNodes();
+  const [selected, setSelected] = useState<IRegion | null>(null);
+  const [paused, setPaused] = useState(false);
+  const clear = useCallback(() => setSelected(null), []);
+  const hold = paused || !!selected;
 
   return (
-    <>
-      {/* Header */}
+    <main className="network-explorer flex flex-col h-dvh bg-black text-white overflow-hidden">
       <Header />
-      <div className="relative w-full h-screen bg-black overflow-hidden flex">
-        {/* Main 3D View */}
-        <div className="flex-1 relative">
-          <ExplorerScene selectedCountry={selectedCountry} />
-        </div>
-
-        {/* Sidebar */}
-        <ExplorerSidebar
-          onCountrySelect={handleCountrySelect}
-        />
+      <div className="globe-area relative min-h-0 flex-1 mt-20 md:mt-24">
+        <EarthScene regions={summary?.countries ?? []} focus={selected} onManual={clear} paused={paused} />
+        <button type="button"
+          className="earth-rotate absolute bottom-3 right-4 rounded-sm text-xs border border-cyan-400/30 bg-black/80 text-cyan-200 px-3 py-2 hover:border-cyan-300 motion-reduce:hidden"
+          onClick={() => { clear(); setPaused(!hold); }}>
+          {hold ? t('explorer.rotate') : t('explorer.pause')}
+        </button>
       </div>
-    </>
+      <ExplorerSidebar summary={summary} offline={offline} selected={selected?.name}
+        onSelect={region => setSelected(region.name === selected?.name ? null : region)} />
+    </main>
   );
 }

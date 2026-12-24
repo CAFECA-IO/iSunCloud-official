@@ -9,6 +9,8 @@ const MarkdownContent: React.FC<IMarkdownContentProps> = ({ content }) => {
   const result = (
     <ReactMarkdown
       remarkPlugins={[remarkGfm]}
+      skipHtml
+      disallowedElements={['img']}
       components={{
         h1: ({ children, ...props }: React.ComponentPropsWithoutRef<'h1'>) => (
           <h1
@@ -69,11 +71,11 @@ const MarkdownContent: React.FC<IMarkdownContentProps> = ({ content }) => {
             {children}
           </p>
         ),
-        a: ({ children, ...props }: React.ComponentPropsWithoutRef<'a'>) => (
-          <a className="text-[#64B5F6] underline" {...props}>
+        a: ({ children, href }) => href && /^https:\/\//i.test(href) ? (
+          <a href={href} rel="nofollow noreferrer noopener" className="text-[#64B5F6] underline">
             {children}
           </a>
-        ),
+        ) : <>{children}</>,
         blockquote: ({ children, ...props }: React.ComponentPropsWithoutRef<'blockquote'>) => (
           <blockquote
             className="my-2.5 rounded border-l-4 border-[#FF9800] bg-[#FF9800]/10 px-3.5 py-2.5 italic text-[#FFE0B2]"

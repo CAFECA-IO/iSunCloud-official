@@ -1,39 +1,22 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import "@/app/globals.css";
-import { LanguageProvider } from "@/contexts/language_context";
-import { NodesProvider } from "@/contexts/nodes_context";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+import type { Metadata } from 'next';
+import { connection } from 'next/server';
+import { GeistSans } from 'geist/font/sans';
+import { GeistMono } from 'geist/font/mono';
+import '@/app/globals.css';
+import { LanguageProvider } from '@/contexts/language_context';
 
 export const metadata: Metadata = {
-  title: "iSunCloud",
-  description: "Decentralized Supercomputer Network",
+  title: 'iSunCloud',
+  description: 'Decentralized Supercomputer Network',
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  // Each document must use its own CSP nonce, including the first HTML response.
+  await connection();
   return (
     <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        <LanguageProvider>
-          <NodesProvider>
-            {children}
-          </NodesProvider>
-        </LanguageProvider>
+      <body className={`${GeistSans.variable} ${GeistMono.variable} antialiased`}>
+        <LanguageProvider>{children}</LanguageProvider>
       </body>
     </html>
   );

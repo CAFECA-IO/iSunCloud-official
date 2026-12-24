@@ -17,6 +17,18 @@
     "networkStatus": "네트워크 상태",
     "online": "온라인"
   },
+  "explorer": {
+    "global": "글로벌 네트워크",
+    "controls": "드래그 또는 방향키로 회전하고 두 손가락, 스크롤, +와 −로 확대하거나 축소하세요. Home 키로 초기화합니다.",
+    "pause": "회전 일시 정지",
+    "rotate": "회전 재개",
+    "inactive": "노드 없음",
+    "offline": "업데이트 실패",
+    "telemetry": "5초마다 업데이트",
+    "loading": "불러오는 중",
+    "simulated": "시뮬레이션 노드",
+    "unlocated": "위치 정보 없음"
+  },
   "marketplace": {
     "title": "마켓플레이스",
     "productSubtitle": "플래그십 노드 장치",
@@ -38,6 +50,7 @@
       "inputLabel": "AI 질문 입력",
       "like": "좋아요",
       "dislike": "싫어요",
+      "publish": "질문과 생성된 보고서를 모두에게 공개합니다. 선택하지 않으면 공개 보고서에 저장되지 않습니다.",
       "recentReports": "최근 생성된 보고서",
       "generatedLabel": "AI 생성 보고서",
       "disclaimer": "AI가 생성한 답변입니다.",

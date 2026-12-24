@@ -17,6 +17,18 @@
     "networkStatus": "网络状态",
     "online": "在线"
   },
+  "explorer": {
+    "global": "全球算力网络",
+    "controls": "拖动或按方向键旋转，双指、滚轮或加减键缩放，按 Home 重置视角。",
+    "pause": "暂停旋转",
+    "rotate": "继续旋转",
+    "inactive": "暂无节点",
+    "offline": "更新失败",
+    "telemetry": "每 5 秒更新",
+    "loading": "加载中",
+    "simulated": "模拟节点",
+    "unlocated": "位置未提供"
+  },
   "marketplace": {
     "title": "市场",
     "productSubtitle": "旗舰级节点设备",
@@ -38,6 +50,7 @@
       "inputLabel": "询问 AI 问题",
       "like": "喜欢",
       "dislike": "不喜欢",
+      "publish": "公开我的问题与生成的报告，供所有人查阅。未勾选时不会存入公开报告库。",
       "recentReports": "最近生成的报告",
       "generatedLabel": "AI 生成的报告",
       "disclaimer": "AI 生成的回答。",

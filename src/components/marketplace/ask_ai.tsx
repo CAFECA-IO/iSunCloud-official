@@ -9,6 +9,7 @@ export const AiReportSection = () => {
 
   // State for Search
   const [query, setQuery] = useState('');
+  const [publish, setPublish] = useState(false);
   const [report, setReport] = useState<string | null>(null);
   const [reportTitle, setReportTitle] = useState<string>('');
   const [isLoading, setIsLoading] = useState(false);
@@ -44,13 +45,14 @@ export const AiReportSection = () => {
     setReport(null);
     setIsLoading(true);
     setReportTitle(question);
+    setPublish(false);
     scrollToReport();
 
     try {
       const res = await fetch('/api/v1/ask', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message: question, language: locale }),
+        body: JSON.stringify({ message: question, language: locale, publish }),
       });
 
       const data = await res.json();
@@ -60,9 +62,7 @@ export const AiReportSection = () => {
         setReport(content);
         if (data.id) {
           setHistory(prev => {
-            // Avoid adding duplicates to visual history instantly if possible,
-            // otherwise rely on re-fetch or just prepend.
-            return [{ id: data.id, title: question }, ...prev];
+            return [{ id: data.id, title: question }, ...prev].slice(0, 10);
           });
         }
       } else if (res.status === 422) {
@@ -118,27 +118,35 @@ export const AiReportSection = () => {
         <h2 className="text-3xl font-bold text-white">{t('marketplace.aiChat.title')}</h2>
 
         {/* Search Bar */}
-        <form onSubmit={handleSearch} className="relative w-full max-w-3xl group">
-          <div className="absolute -inset-1 bg-gradient-to-r from-cyan-500 to-purple-600 rounded-full blur opacity-40 group-hover:opacity-100 transition duration-500"></div>
-          <div className="relative flex items-center bg-black border border-white/20 rounded-full px-6 py-4 shadow-2xl">
-            <svg className="w-6 h-6 text-gray-400 mr-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-            </svg>
-            <input
-              type="text"
-              className="flex-1 bg-transparent text-lg text-white placeholder-gray-500 focus:outline-none"
-              placeholder={t('marketplace.aiChat.placeholder')}
-              aria-label={t('marketplace.aiChat.inputLabel')}
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              disabled={isLoading}
-            />
-            {isLoading ? (
-              <div className="animate-spin h-5 w-5 border-2 border-cyan-500 border-t-transparent rounded-full ml-4"></div>
-            ) : (
-              <button type="submit" className="ml-4 text-cyan-400 hover:text-cyan-300 font-medium">{t('marketplace.aiChat.askBtn')}</button>
-            )}
+        <form onSubmit={handleSearch} className="w-full max-w-3xl">
+          <div className="relative group">
+            <div className="absolute -inset-1 bg-gradient-to-r from-cyan-500 to-purple-600 rounded-full blur opacity-40 group-hover:opacity-100 transition duration-500"></div>
+            <div className="relative flex items-center bg-black border border-white/20 rounded-full px-6 py-4 shadow-2xl">
+              <svg className="w-6 h-6 text-gray-400 mr-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+              <input
+                type="text"
+                maxLength={2000}
+                className="min-w-0 flex-1 bg-transparent text-lg text-white placeholder-gray-500 focus:outline-none"
+                placeholder={t('marketplace.aiChat.placeholder')}
+                aria-label={t('marketplace.aiChat.inputLabel')}
+                value={query}
+                onChange={(e) => { setQuery(e.target.value); setPublish(false); }}
+                disabled={isLoading}
+              />
+              {isLoading ? (
+                <div className="animate-spin h-5 w-5 border-2 border-cyan-500 border-t-transparent rounded-full ml-4"></div>
+              ) : (
+                <button type="submit" className="ml-4 text-cyan-400 hover:text-cyan-300 font-medium">{t('marketplace.aiChat.askBtn')}</button>
+              )}
+            </div>
           </div>
+          <label className="mt-5 inline-flex items-start gap-2 text-left text-sm text-zinc-300">
+            <input type="checkbox" aria-label={t('marketplace.aiChat.publish')} className="mt-1 accent-cyan-400" checked={publish}
+              onChange={e => setPublish(e.target.checked)} disabled={isLoading} />
+            {t('marketplace.aiChat.publish')}
+          </label>
         </form>
       </div>
 

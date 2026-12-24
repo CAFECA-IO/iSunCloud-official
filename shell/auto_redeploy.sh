@@ -1,4 +1,5 @@
 #!/bin/bash
+set -eo pipefail
 
 # 確保載入完整的環境變數（特別是 NVM 或 Node 路徑）
 export PATH=$PATH:/usr/local/bin:/usr/bin:/bin
@@ -16,14 +17,14 @@ REMOTE=$(git rev-parse @{u})
 
 if [ "$LOCAL" != "$REMOTE" ]; then
   echo "[$(date)] New commits detected. Pulling latest changes..."
-  git pull
-  
+  git merge --ff-only "$REMOTE"
+
   echo "Installing dependencies..."
-  npm install
-  
+  npm ci --ignore-scripts
+
   echo "Running build..."
   npm run build
-  
+
   echo "Restarting application..."
   # 使用 restart 比 delete + start 更平滑，若不存在則會報錯但不影響流程
   pm2 restart iSunCloud || pm2 start npm --name iSunCloud -- run swarm

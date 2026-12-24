@@ -17,6 +17,18 @@
     "networkStatus": "網絡狀態",
     "online": "在線"
   },
+  "explorer": {
+    "global": "全球算力網路",
+    "controls": "拖曳或按方向鍵旋轉，雙指、滾輪或加減鍵縮放，按 Home 重設視角。",
+    "pause": "暫停旋轉",
+    "rotate": "繼續旋轉",
+    "inactive": "尚無節點",
+    "offline": "更新失敗",
+    "telemetry": "每 5 秒更新",
+    "loading": "載入中",
+    "simulated": "模擬節點",
+    "unlocated": "位置未提供"
+  },
   "marketplace": {
     "title": "市集",
     "productSubtitle": "旗艦級節點設備",
@@ -38,6 +50,7 @@
       "inputLabel": "詢問 AI 問題",
       "like": "喜歡",
       "dislike": "不喜歡",
+      "publish": "公開我的問題與生成的報告，供所有人查閱。未勾選時不會存入公開報告庫。",
       "recentReports": "最近生成的報告",
       "generatedLabel": "AI 生成的報告",
       "disclaimer": "AI 生成的回答。",

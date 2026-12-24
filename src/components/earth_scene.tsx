@@ -1,35 +1,62 @@
-"use client";
+'use client';
 
-import { Canvas } from '@react-three/fiber';
-import { OrbitControls, Stars } from '@react-three/drei';
-import { Earth } from '@/components/earth';
-import { Suspense } from 'react';
+import { useEffect, useEffectEvent, useRef } from 'react';
+import { useLanguage } from '@/contexts/language_context';
+import { mountGlobe } from '@/lib/globe/viewer';
+import type { IRegion } from '@/lib/network';
+import '@/components/earth_scene.css';
 
-export const EarthScene = () => {
+interface IEarthProps {
+  regions: IRegion[];
+  focus?: IRegion | null;
+  onManual?: () => void;
+  paused?: boolean;
+}
+
+export function EarthScene({ regions, focus = null, onManual, paused = false }: IEarthProps) {
+  const { t, locale } = useLanguage();
+  const stage = useRef<HTMLDivElement>(null);
+  const surface = useRef<HTMLDivElement>(null);
+  const viewer = useRef<ReturnType<typeof mountGlobe> | null>(null);
+
+  const initialize = useEffectEvent(() => {
+    if (!stage.current || !surface.current) return;
+    viewer.current = mountGlobe(stage.current, surface.current, onManual);
+    viewer.current.update(regions, focus, paused);
+  });
+
+  useEffect(() => {
+    // Give the browser a paint opportunity for navigation, text and controls before
+    // initializing the graphics driver, which can block on software-only displays.
+    let frame = requestAnimationFrame(() => {
+      frame = requestAnimationFrame(initialize);
+    });
+    return () => {
+      cancelAnimationFrame(frame);
+      viewer.current?.dispose();
+      viewer.current = null;
+    };
+  }, [onManual]);
+
+  useEffect(() => {
+    viewer.current?.update(regions, focus, paused);
+  }, [regions, focus, paused]);
+
   return (
-    <div className="w-full h-screen bg-black relative">
-      {/* UI Overlay can go here or in parent, but this component is just the 3D Scene */}
-      <Canvas camera={{ position: [0, 0, 6], fov: 45 }}>
-        <color attach="background" args={['#000000']} />
-
-        <ambientLight intensity={1.5} color="#444444" />
-        <pointLight position={[10, 10, 10]} intensity={2.0} color="#00ffff" />
-        <pointLight position={[-10, -10, -5]} intensity={1.0} color="#ff00ff" />
-
-        <Suspense fallback={null}>
-          <Stars radius={100} depth={50} count={5000} factor={4} saturation={0} fade speed={1} />
-          <Earth />
-        </Suspense>
-
-        <OrbitControls
-          enablePan={false}
-          enableZoom={false} /* Disable zoom to keep UI alignment mostly static */
-          autoRotate
-          autoRotateSpeed={0.8}
-          minPolarAngle={Math.PI / 3}
-          maxPolarAngle={Math.PI / 1.5}
-        />
-      </Canvas>
+    <div ref={stage} className={`earth-stage ${onManual ? 'explorable' : 'decorative'}`}
+      role={onManual ? 'application' : undefined}
+      tabIndex={onManual ? 0 : undefined} aria-hidden={!onManual}
+      aria-label={onManual ? t('explorer.controls') : undefined}>
+      <div ref={surface} className="earth-sphere" aria-hidden />
+      {regions.map(region => (
+        <div key={region.name} aria-hidden hidden
+          className={`earth-marker${region.name === focus?.name ? ' selected' : ''}${region.count ? '' : ' inactive'}`}>
+          <i style={{ width: 4 + Math.min(7, Math.log2(1 + region.count) * 0.68) }} />
+          {onManual && (
+            <span>{region.name}<b>{region.count.toLocaleString(locale)}</b></span>
+          )}
+        </div>
+      ))}
     </div>
   );
-};
+}

@@ -17,6 +17,18 @@
     "networkStatus": "ネットワーク状態",
     "online": "オンライン"
   },
+  "explorer": {
+    "global": "グローバルネットワーク",
+    "controls": "ドラッグまたは矢印キーで回転、ピンチ、スクロール、＋と－で拡大縮小、Home で初期表示に戻ります。",
+    "pause": "回転を停止",
+    "rotate": "回転を再開",
+    "inactive": "ノードなし",
+    "offline": "更新失敗",
+    "telemetry": "5 秒ごとに更新",
+    "loading": "読み込み中",
+    "simulated": "シミュレーションノード",
+    "unlocated": "位置情報なし"
+  },
   "marketplace": {
     "title": "マーケットプレイス",
     "productSubtitle": "フラッグシップノードデバイス",
@@ -38,6 +50,7 @@
       "inputLabel": "AIへの質問",
       "like": "いいね",
       "dislike": "よくないね",
+      "publish": "質問と生成されたレポートを一般公開します。チェックを入れなければ公開レポートには保存されません。",
       "recentReports": "最近生成されたレポート",
       "generatedLabel": "AI生成レポート",
       "disclaimer": "AIが生成した回答です。",

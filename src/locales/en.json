@@ -17,6 +17,18 @@
     "networkStatus": "Network Status",
     "online": "ONLINE"
   },
+  "explorer": {
+    "global": "Global network",
+    "controls": "Drag or use arrow keys to rotate. Pinch, scroll or use + and − to zoom. Home resets the view.",
+    "pause": "Pause rotation",
+    "rotate": "Resume rotation",
+    "inactive": "No nodes",
+    "offline": "Update failed",
+    "telemetry": "Refreshing every 5 seconds",
+    "loading": "Loading",
+    "simulated": "Simulated nodes",
+    "unlocated": "Location unknown"
+  },
   "marketplace": {
     "title": "MARKETPLACE",
     "productSubtitle": "Flagship Node Device",
@@ -38,6 +50,7 @@
       "inputLabel": "Ask AI Question",
       "like": "Like",
       "dislike": "Dislike",
+      "publish": "Publish my question and the generated report for anyone to read. Leave this unchecked to keep them out of the public archive.",
       "recentReports": "Recently Generated Reports",
       "generatedLabel": "AI Generated Report",
       "disclaimer": "AI generated responses.",
