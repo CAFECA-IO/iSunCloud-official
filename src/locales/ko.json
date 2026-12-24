@@ -1,0 +1,110 @@
+{
+  "nav": {
+    "explorer": "탐색기",
+    "downloads": "다운로드",
+    "marketplace": "마켓플레이스",
+    "about": "소개",
+    "backToHome": "홈으로 돌아가기",
+    "menu": "탐색 메뉴 열기 또는 닫기"
+  },
+  "home": {
+    "heroTitle": "글로벌 공유 컴퓨팅 네트워크",
+    "heroSubtitle": "사용하지 않는 CPU와 GPU의 연산 능력을 전 세계 컴퓨터와 공유하세요.",
+    "viewExplorer": "탐색기 보기",
+    "activeNodes": "활성 노드",
+    "totalStorage": "총 스토리지",
+    "computePower": "계산 능력",
+    "networkStatus": "네트워크 상태",
+    "online": "온라인"
+  },
+  "explorer": {
+    "global": "글로벌 네트워크",
+    "controls": "드래그 또는 방향키로 회전하고 두 손가락, 스크롤, +와 −로 확대하거나 축소하세요. Home 키로 초기화합니다.",
+    "pause": "회전 일시 정지",
+    "rotate": "회전 재개",
+    "inactive": "노드 없음",
+    "offline": "업데이트 실패",
+    "telemetry": "5초마다 업데이트",
+    "loading": "불러오는 중",
+    "simulated": "시뮬레이션 노드",
+    "unlocated": "위치 정보 없음"
+  },
+  "marketplace": {
+    "title": "마켓플레이스",
+    "productSubtitle": "플래그십 노드 장치",
+    "description": "Ascent GX10은 ARM v9.2 아키텍처 CPU와 통합 NVIDIA Blackwell GPU를 탑재하고, 10G LAN 및 Wi-Fi 7을 통한 초고속 연결성을 제공합니다. 대규모 모델 파인 튜닝과 추론 최적화를 위해 설계된 128GB Coherent Unified Memory를 내장하고 있으며, PCIe 5.0 NVMe SSD를 지원합니다. 이는 현재 시장에서 가장 컴팩트하고 밀도가 높은 AI 컴퓨팅 노드 중 하나입니다.",
+    "specs": {
+      "compute": "계산 능력",
+      "memory": "메모리",
+      "storage": "스토리지",
+      "network": "네트워크",
+      "efficiency": "효율성"
+    },
+    "buyNow": "지금 구매하기",
+    "comingSoon": "출시 예정",
+    "aiChat": {
+      "title": "이 기계는 무엇을 할 수 있나요?",
+      "placeholder": "기기 사양 문의, Apple Studio와 비교, 또는 AI에게 작업 요청...",
+      "send": "보내기",
+      "askBtn": "질문하기",
+      "inputLabel": "AI 질문 입력",
+      "like": "좋아요",
+      "dislike": "싫어요",
+      "publish": "질문과 생성된 보고서를 모두에게 공개합니다. 선택하지 않으면 공개 보고서에 저장되지 않습니다.",
+      "recentReports": "최근 생성된 보고서",
+      "generatedLabel": "AI 생성 보고서",
+      "disclaimer": "AI가 생성한 답변입니다.",
+      "errors": {
+        "generating": "보고서 생성 중 오류 발생:",
+        "connection": "연결 오류: 보고서를 생성할 수 없습니다. 네트워크를 확인하세요.",
+        "loading": "보고서 로드 중 오류 발생:",
+        "connectionLoad": "연결 오류: 보고서를 로드할 수 없습니다.",
+        "notFound": "보고서를 찾을 수 없음",
+        "unknown": "알 수 없는 오류",
+        "scope": "하드웨어 사양, 서비스 배포 또는 AI 작업에 대해 질문해 주세요."
+      }
+    }
+  },
+  "about": {
+    "header": "미션 소개",
+    "heroTitlePart1": "오픈 지식",
+    "heroTitlePart2": "특이점",
+    "missionStatement": "우리는 인류 지식의 총합을 단일하고 개방적인 멀티모달 지능으로 정제하기 위해 세계 최초의 탈중앙화 슈퍼컴퓨터를 구축하고 있습니다.",
+    "pillars": {
+      "sharedCompute": {
+        "title": "공유 컴퓨팅",
+        "desc": "전 세계 수백만 대 기기의 유휴 계산 능력을 집계하여 AI 훈련 및 분석을 위한 전례 없는 자원을 생성합니다."
+      },
+      "knowledgeDistillation": {
+        "title": "지식 정제",
+        "desc": "전체 공용 인터넷을 분석하고 정제하여 텍스트, 이미지 및 코드를 이해하는 응집력 있는 멀티모달 모델로 만듭니다."
+      },
+      "openSource": {
+        "title": "완전 오픈 소스",
+        "desc": "우리는 지능의 민주화를 믿습니다. 원시 훈련 데이터와 최종 모델 모두 다음 라이선스 하에 공개됩니다:"
+      }
+    },
+    "mitLicense": "MIT 라이선스",
+    "footerQuote": "국민을 위한, 국민에 의한"
+  },
+  "downloads": {
+    "title": "iSunCloud 다운로드",
+    "subtitle": "운영 체제에 맞는 iSunCloud 앱을 선택하세요.",
+    "recommended": {
+      "title": "추천",
+      "downloadFor": "다운로드:",
+      "version": "버전"
+    },
+    "selectVersion": "아래에서 버전을 선택하세요...",
+    "allVersions": "모든 앱 버전",
+    "downloadBtn": "다운로드"
+  },
+  "whitepaper": {
+    "title": "기술 백서",
+    "summary": "Runner의 자원 공유 방식과 VPS, Storage, Deploy의 연동 구조를 살펴보고 AIHub에서 모델을 학습하고 미세 조정한 뒤 배포하는 과정을 알아보세요.",
+    "allLanguages": "모든 언어 보기",
+    "others": "다른 언어",
+    "download": "PDF 다운로드",
+    "pages": "24페이지"
+  }
+}

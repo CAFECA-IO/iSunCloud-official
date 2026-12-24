@@ -1,0 +1,110 @@
+{
+  "nav": {
+    "explorer": "浏览器",
+    "downloads": "下载",
+    "marketplace": "市场",
+    "about": "关于我们",
+    "backToHome": "返回首页",
+    "menu": "打开或关闭导航菜单"
+  },
+  "home": {
+    "heroTitle": "全球共享算力网络",
+    "heroSubtitle": "共享闲置的 CPU 和 GPU，让世界各地的电脑协同计算。",
+    "viewExplorer": "查看浏览器",
+    "activeNodes": "活跃节点",
+    "totalStorage": "总存储量",
+    "computePower": "总算力",
+    "networkStatus": "网络状态",
+    "online": "在线"
+  },
+  "explorer": {
+    "global": "全球算力网络",
+    "controls": "拖动或按方向键旋转，双指、滚轮或加减键缩放，按 Home 重置视角。",
+    "pause": "暂停旋转",
+    "rotate": "继续旋转",
+    "inactive": "暂无节点",
+    "offline": "更新失败",
+    "telemetry": "每 5 秒更新",
+    "loading": "加载中",
+    "simulated": "模拟节点",
+    "unlocated": "位置未提供"
+  },
+  "marketplace": {
+    "title": "市场",
+    "productSubtitle": "旗舰级节点设备",
+    "description": "Ascent GX10 配备 ARM v9.2 架构 CPU 与集成式 NVIDIA Blackwell GPU，辅以 10G LAN 与 Wi-Fi 7 的极速联网能力。内置 128GB Coherent Unified Memory 专为大模型微调与推理优化，并支持 PCIe 5.0 NVMe SSD，是目前市面上体积最小、密度最高的 AI 计算节点之一。",
+    "specs": {
+      "compute": "计算能力",
+      "memory": "内存",
+      "storage": "存储空间",
+      "network": "网络",
+      "efficiency": "能效"
+    },
+    "buyNow": "立即购买",
+    "comingSoon": "敬请期待",
+    "aiChat": {
+      "title": "这部机器能做什么？",
+      "placeholder": "询问机器的规格、和 Apple Studio 做比较、或是请 AI 帮你完成一项任务...",
+      "send": "发送",
+      "askBtn": "提问",
+      "inputLabel": "询问 AI 问题",
+      "like": "喜欢",
+      "dislike": "不喜欢",
+      "publish": "公开我的问题与生成的报告，供所有人查阅。未勾选时不会存入公开报告库。",
+      "recentReports": "最近生成的报告",
+      "generatedLabel": "AI 生成的报告",
+      "disclaimer": "AI 生成的回答。",
+      "errors": {
+        "generating": "生成报告时发生错误：",
+        "connection": "连接错误：无法生成报告。请检查您的网络。",
+        "loading": "加载报告时发生错误：",
+        "connectionLoad": "连接错误：无法加载报告。",
+        "notFound": "找不到报告",
+        "unknown": "未知错误",
+        "scope": "请询问硬件规格、服务部署或 AI 工作负载。"
+      }
+    }
+  },
+  "about": {
+    "header": "关于我们的使命",
+    "heroTitlePart1": "开放知识",
+    "heroTitlePart2": "奇点",
+    "missionStatement": "我们正在构建全球首个去中心化公共算力平台，将人类知识的总和蒸馏为开放的多模态人工智能模型。",
+    "pillars": {
+      "sharedCompute": {
+        "title": "共享算力",
+        "desc": "聚合全球数百万台设备的闲置算力，为 AI 训练和分析创造前所未有的资源。"
+      },
+      "knowledgeDistillation": {
+        "title": "知识蒸馏",
+        "desc": "分析并提取整个公共互联网的信息，转化为能够理解文本、图像和代码的连贯多模态模型。"
+      },
+      "openSource": {
+        "title": "完全开源",
+        "desc": "我们相信社区的智慧能最大化应用这份成果，原始训练数据和最终模型都将通过以下协议发布："
+      }
+    },
+    "mitLicense": "MIT 授权协议",
+    "footerQuote": "社区共治，社区共享"
+  },
+  "downloads": {
+    "title": "下载 iSunCloud",
+    "subtitle": "选择适用于您操作系统的 iSunCloud 客户端。",
+    "recommended": {
+      "title": "为您推荐",
+      "downloadFor": "下载适用于",
+      "version": "版本"
+    },
+    "selectVersion": "在下方选择您的版本...",
+    "allVersions": "所有客户端版本",
+    "downloadBtn": "下载"
+  },
+  "whitepaper": {
+    "title": "技术白皮书",
+    "summary": "了解 Runner 如何共享资源，VPS、Storage 和 Deploy 如何协同工作，以及 AIHub 如何训练、微调和部署模型。",
+    "allLanguages": "所有语言版本",
+    "others": "其他语言版本",
+    "download": "下载 PDF",
+    "pages": "24 页"
+  }
+}
